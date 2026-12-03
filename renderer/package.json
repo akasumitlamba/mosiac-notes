@@ -1,0 +1,20 @@
+{
+  "name": "mosaic-notes-renderer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.34.0",
+    "@tiptap/extension-image": "3.34.0",
+    "@tiptap/extension-placeholder": "3.34.0",
+    "@tiptap/extension-table": "3.34.0",
+    "@tiptap/extension-text-style": "3.34.0",
+    "@tiptap/starter-kit": "3.34.0",
+    "dompurify": "3.4.18",
+    "gridstack": "14.1.1",
+    "lucide": "1.76.0",
+    "vite": "8.3.8"
+  }
+}

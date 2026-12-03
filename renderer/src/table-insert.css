@@ -1,0 +1,7 @@
+.table-insert-controls[hidden],.table-insert-controls button[hidden]{display:none}
+.table-insert-controls button{position:fixed;z-index:12;transform:translate(-50%,-50%);display:grid;place-items:center;width:19px;height:19px;min-height:0;padding:0;border:1px solid var(--accent);border-radius:50%;background:var(--surface);color:var(--accent);cursor:pointer}
+.table-insert-controls button:hover,.table-insert-controls button:focus-visible{background:var(--accent);color:white}
+@media print{.table-insert-controls{display:none!important}}
+.table-insert-controls button:is(:hover,:focus-visible)::after{content:"";position:absolute;pointer-events:none}
+.table-insert-row:is(:hover,:focus-visible)::after{left:100%;top:50%;width:var(--insert-line);border-top:1px dashed var(--accent)}
+.table-insert-column:is(:hover,:focus-visible)::after{left:50%;top:100%;height:var(--insert-line);border-left:1px dashed var(--accent)}

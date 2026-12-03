@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>renderer/assets/icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="bridge.js" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3912.50" />
+  </ItemGroup>
+  <Target Name="BuildRenderer" BeforeTargets="PrepareForBuild">
+    <Exec WorkingDirectory="renderer" Command="npm ci --no-audit --no-fund" Condition="!Exists('renderer/node_modules/.package-lock.json')" />
+    <Exec WorkingDirectory="renderer" Command="npm run build" />
+    <ItemGroup>
+      <RendererAsset Include="renderer/dist/**/*" />
+    </ItemGroup>
+  </Target>
+  <Target Name="CopyRenderer" AfterTargets="Build" DependsOnTargets="BuildRenderer">
+    <Copy SourceFiles="@(RendererAsset)" DestinationFiles="@(RendererAsset->'$(OutDir)ui/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishRenderer" AfterTargets="Publish" DependsOnTargets="BuildRenderer">
+    <Copy SourceFiles="@(RendererAsset)" DestinationFiles="@(RendererAsset->'$(PublishDir)ui/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="RemoveUnusedWebViewWpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

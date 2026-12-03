@@ -1,0 +1,7 @@
+:root{--chrome:#f8f7f4;--surface:#fffefa;--ink:#35343a;--muted:#85818a;--line:#e4e1da;--hover:#00000007;--accent:#71618f;--accent-tint:#eee8f5;--today:#f5f2f9;--workspace-bg:#eeede8;--planner-width:320px;--editor-font:'Segoe UI';--editor-size:16px;color-scheme:light}
+:root[data-theme=dark]{--chrome:#24232a;--surface:#2c2b33;--ink:#eeeaf3;--muted:#b2aabb;--line:#44414c;--hover:#ffffff0c;--accent:#b8a1e6;--accent-tint:#443953;--today:#34303e;color-scheme:dark}
+:root[data-theme=dark] .note-card{background:color-mix(in srgb,var(--note-color) 6%,var(--surface));border-color:#55505c}
+:root[data-theme=dark] .viewbar,:root[data-theme=dark] main,:root[data-theme=dark] #resize-planner{background:color-mix(in srgb,var(--workspace-bg) 5%,#201f26)}
+:root[data-theme=dark] button.primary{color:#21172f}
+.note-heading{color:var(--note-heading-ink,#383337)}.note-title{color:inherit}
+.planner-jump{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 20px;border-bottom:1px solid var(--line);font-size:10px;color:var(--muted)}.planner-jump input{font-size:10px;padding:4px 6px;background:transparent;max-width:130px}

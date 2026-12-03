@@ -1,0 +1,5 @@
+bin/
+obj/
+renderer/dist/
+renderer/node_modules/
+.vs/

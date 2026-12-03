@@ -1,0 +1,349 @@
+/* One row of desktop controls, with secondary tools in overflow on small windows. */
+.toolbar{gap:2px}
+.toolbar .toolgroup{gap:0;padding-right:4px;flex-shrink:0}
+.toolbar .style-group select{width:87px}
+.toolbar .font-group #font-family{width:83px}
+.toolbar #font-size{height:26px;width:39px;padding:2px 3px;font-size:11px;border:1px solid var(--line);background:transparent;border-radius:4px;-webkit-app-region:no-drag;app-region:no-drag}
+.toolbar .font-step{padding:3px;min-width:22px}
+.toolbar .font-step svg{width:15px;height:15px}
+.toolbar .toolbar-end{gap:0}
+.toolbar button{padding:3px 4px}
+.toolbar .file-group{padding-right:3px}
+.format-overflow{display:none}
+.compact-brand{gap:4px;max-width:205px}
+.brand-separator{color:var(--muted)}
+#canvas-selector{display:inline-flex;gap:3px;min-height:24px;height:24px;font-size:11px;padding:2px 3px;max-width:102px;-webkit-app-region:no-drag;app-region:no-drag}
+#canvas-name{max-width:78px;overflow:hidden;text-overflow:ellipsis}
+.menu-sublist{border-top:1px solid var(--line);padding-top:4px;margin-top:4px}
+.menu-sublist summary{display:flex;align-items:center;gap:8px;padding:8px;font-size:12px;border-radius:5px;cursor:default;list-style:none}
+.menu-sublist summary::-webkit-details-marker{display:none}
+.menu-sublist summary>svg:last-child{margin-left:auto}
+.menu-sublist[open]>button{padding-left:22px}
+#popup hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+#popup .popup-item{gap:8px}
+button,.note-heading button,.task-text,.menu-sublist summary{cursor:default}
+.note-heading,.note-label,.note-label:active,.note-heading:active,.task-grip,.canvas-panning{cursor:move}
+.note-title:not([hidden]){cursor:text}
+.swatches{display:grid;grid-template-columns:repeat(7,28px);gap:6px}
+.settings-swatches{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.settings-swatches .swatch{width:24px;height:24px}
+.tiptap img{display:block;max-width:100%;height:auto;border-radius:4px;margin:10px 0}
+.tiptap img.ProseMirror-selectednode,.flowchart-node.ProseMirror-selectednode{outline:2px solid var(--accent);outline-offset:2px}
+.flowchart-node{margin:12px 0;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:white;cursor:default}
+.flowchart-node img{margin:0;border-radius:0}
+.flowchart-node figcaption{font:10px/1.5 'Segoe UI',sans-serif;padding:5px 9px;background:#f8f6fc;color:#6b6078}
+#flowchart-button{display:none}
+.note-fullscreen #flowchart-button,.detached-note #flowchart-button{display:inline-flex}
+.fullscreen-window-controls{display:none;position:absolute;right:0;top:0;height:32px;width:138px;-webkit-app-region:no-drag;app-region:no-drag}
+.note-fullscreen .fullscreen-window-controls{display:flex}
+.fullscreen-window-controls button{width:46px;height:32px;border:0;border-radius:0;padding:0;min-height:32px}
+.fullscreen-window-controls button:last-child:hover{background:#c42b1c;color:white}
+#canvas-surface{position:relative}
+#note-grid{transform-origin:top left;min-height:0!important}
+#workspace{overflow:auto!important;background-image:radial-gradient(color-mix(in srgb,var(--muted) 26%,transparent) .8px,transparent .8px);background-size:20px 20px}
+#canvas-zoom-controls{display:flex;align-items:center;gap:1px;margin-left:auto}
+#canvas-zoom-controls button{padding:1px 4px;height:20px;min-height:20px;border-radius:3px;font-size:10px}
+#canvas-zoom-controls button svg{width:12px;height:12px}
+#canvas-zoom-value{min-width:39px}
+.save-state{margin-left:8px}
+.note-fullscreen #canvas-surface,.detached-note #canvas-surface{width:100%!important;height:100%!important}
+.note-fullscreen #note-grid,.detached-note #note-grid{transform:none!important;width:100%!important;height:100%!important;min-height:0!important}
+.note-fullscreen #workspace,.detached-note #workspace{overflow:hidden!important;background-image:none}
+.note-fullscreen #canvas-zoom-controls,.detached-note #canvas-zoom-controls{display:none}
+.detached-note main{grid-template-columns:minmax(0,1fr)}
+.detached-note #planner,.detached-note #resize-planner,.detached-note #canvas-selector,.detached-note .brand-separator,.detached-note [data-action="new"],.detached-note [data-action="planner"],.detached-note [data-action="settings"]{display:none}
+.detached-note .grid-stack-item{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important}
+.detached-note [data-action="collapse-note"]{display:none}
+.flowchart-dialog{position:fixed;inset:32px 0 0;margin:0;border:0;border-radius:0;max-width:none;width:100vw;max-height:none;height:calc(100vh - 32px);padding:0;background:var(--surface);color:var(--ink)}
+.flowchart-dialog::backdrop{background:transparent;backdrop-filter:none}
+.flow-shell{height:100%;display:flex;flex-direction:column}
+.flow-shell>header{padding:8px 12px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);min-height:44px}
+.flow-shell>header strong{display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
+.flow-hint{font-size:11px;color:var(--muted);margin-right:auto}
+.flow-tools{display:flex;flex-wrap:wrap;align-items:center;gap:3px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.flow-tools button,.flow-tools select{font-size:11px;padding:5px 7px}
+.flow-tools button.pressed{background:var(--accent-tint);color:var(--accent)}
+.flow-divider{height:22px;border-left:1px solid var(--line);margin:0 6px}
+.flow-properties{display:flex;align-items:center;gap:10px;padding:5px 12px;flex-wrap:wrap;font-size:11px}
+.flow-properties label{display:flex;align-items:center;gap:5px}
+.flow-properties input{font-size:11px;padding:4px 6px;height:27px}
+#flow-label{width:200px}
+#flow-color{width:35px;padding:2px}
+#flow-width,#flow-height{width:58px}
+#flow-status{margin-left:auto;color:var(--muted)}
+.flow-scroll{flex:1;min-height:0;overflow:auto;background:#f2f0f7}
+.flow-canvas{display:block;background-color:white;background-image:radial-gradient(#d7d3df .8px,transparent .8px);background-size:20px 20px;touch-action:none}
+.flow-node{cursor:move}
+.flow-edge{cursor:default}
+@media(max-width:1380px){.toolbar .insert-group,.toolbar .font-step{display:none}.format-overflow{display:inline-flex}.toolbar .style-group select{width:84px}.toolbar .font-group #font-family{width:82px}.flow-hint{display:none}.flow-shell>header>strong{margin-right:auto}}
+@media(max-width:850px){.toolbar{gap:1px}.toolbar .toolgroup{padding-right:2px}.toolbar .style-group select{width:74px}.toolbar .font-group #font-family{width:72px}.toolbar #font-size{width:34px}.compact-brand{font-size:10px;gap:3px;max-width:190px}.compact-brand .brandmark{width:14px;height:14px}#canvas-selector{font-size:10px;max-width:80px}#canvas-name{max-width:59px}.toolbar button{padding:3px}.flow-properties{gap:5px}.flow-tools button{padding:4px}#flow-label{width:145px}}
+@media print{#canvas-surface{width:auto!important;height:auto!important}#note-grid{transform:none!important;width:100%!important;height:auto!important}.fullscreen-window-controls,#canvas-zoom-controls{display:none!important}.flowchart-node{break-inside:avoid}}
+.list-start{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 8px;font-size:11px;color:var(--muted)}
+.list-start input{width:66px;padding:4px;font-size:11px}
+.tiptap ol[data-list-style="hierarchical"],.tiptap ol[data-list-style="hierarchical"] ol{counter-reset:mosaic-item;list-style:none}
+.tiptap ol[data-list-style="hierarchical"] li{display:block;counter-increment:mosaic-item}
+.tiptap ol[data-list-style="hierarchical"] li:before{content:counters(mosaic-item,".") ". ";float:left;margin-right:.5em}
+.toolbar #font-size{width:46px;appearance:textfield;-moz-appearance:textfield}
+.toolbar #font-size::-webkit-inner-spin-button,.toolbar #font-size::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.toolbar #font-size::-webkit-calendar-picker-indicator{width:9px;opacity:.65}
+input[type=color]{cursor:default}
+@media(max-width:850px){.toolbar #font-size{width:42px}}
+
+@media(max-width:1100px){.toolbar .core-format,.toolbar .lists-group{display:none}}
+/* Pointer interaction stays clean; keyboard navigation keeps a subtle ring. */
+html:not(.keyboard-navigation) :is(button,input,select,[tabindex]):focus{outline:none!important;box-shadow:none!important}
+html.keyboard-navigation :is(button,input,select,[tabindex]):focus-visible{outline:1px solid var(--accent);outline-offset:1px}
+.font-size-combo{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;height:26px;-webkit-app-region:no-drag;app-region:no-drag}
+.toolbar .font-size-combo #font-size{border:0;border-radius:3px 0 0 3px;width:32px;height:24px;padding:2px 3px}
+.toolbar .font-size-arrow{height:24px;min-height:24px;width:15px;padding:0;border:0;border-radius:0 3px 3px 0}
+.toolbar .font-size-arrow svg{width:10px;height:10px}
+.font-size-presets{display:grid;grid-template-columns:repeat(4,42px);gap:3px}
+.font-size-presets button{font-size:12px;padding:6px;min-width:38px}
+.font-size-presets .pressed{background:var(--accent-tint);color:var(--accent)}
+.size-help{font-size:10px;color:var(--muted);padding:9px 4px 2px}
+.detached-caption{display:none}
+.detached-note{background:var(--detached-color);color:var(--detached-ink)}
+.detached-note .toolbar,.detached-note main,.detached-note #workspace,.detached-note #app>footer,.detached-note .grid-stack-item-content.note-card{background:var(--detached-color)!important;color:var(--detached-ink)}
+.detached-note .grid-stack-item-content.note-card{border:0;border-radius:0;outline:none!important;box-shadow:none}
+.detached-note #workspace{padding:0!important}
+.detached-note .grid-stack-item-content{inset:0!important}
+.detached-note .note-card>.note-heading{display:none}
+.detached-note .note-collapsed .editor-scroll{display:block!important}
+.detached-note .compact-brand{width:clamp(90px,14vw,180px);max-width:none}
+.detached-note .compact-brand>:not(.detached-caption){display:none!important}
+.detached-note .detached-caption{display:flex;height:26px;min-height:26px;width:100%;padding:0;background:transparent;color:var(--detached-ink);cursor:default}
+.detached-caption .note-label{font-size:12px;font-weight:600;text-align:center;cursor:default;padding:3px 0}
+.detached-caption .note-title{background:color-mix(in srgb,var(--detached-ink) 8%,var(--detached-color));color:var(--detached-ink);width:100%;text-align:center}
+.detached-note .toolbar-end{margin-left:0}
+.detached-note .toolbar .insert-group,.detached-note .toolbar .font-step{display:none}
+.detached-note .format-overflow{display:inline-flex}
+@media(max-width:1499px){.detached-note .toolbar .core-format,.detached-note .toolbar .lists-group{display:none}}
+@media(max-width:800px){.detached-note .toolbar .style-group,.detached-note #flowchart-button{display:none}}
+.return-to-canvas{display:none}
+.detached-note .return-to-canvas{display:inline-flex}
+.detached-note .detached-caption{display:flex!important}
+
+@media(max-width:1000px){.detached-note .toolbar .style-group{display:none}}
+@media(max-width:750px){.detached-note .toolbar #font-family{width:55px}}
+
+/* Detached sticky windows: a 26px title row and a 28px adaptive tool row. */
+.detached-note .toolbar{height:54px;min-height:54px;padding:27px 4px 1px;gap:1px;border-bottom:0;box-shadow:inset 0 -1px var(--line);isolation:isolate}
+.detached-note .toolbar:after{content:"";position:absolute;left:0;right:0;top:25px;height:1px;background:var(--line);pointer-events:none}
+.detached-note .compact-brand{top:0;height:26px;width:calc(100% - 200px);max-width:360px}
+.detached-note .detached-caption{height:25px;min-height:25px}
+.detached-note .detached-label{font-size:11px}
+.detached-note .fullscreen-window-controls{display:flex;top:0;width:90px;height:25px}
+.detached-note .fullscreen-window-controls button{width:30px;height:25px;min-height:25px;padding:0}
+.detached-note .fullscreen-window-controls svg{width:12px;height:12px}
+.detached-note .return-to-canvas{position:absolute;top:0;left:3px;height:25px;min-height:25px;width:26px}
+.detached-note .toolbar button{min-height:24px;height:24px;padding:2px 4px}
+.detached-note .toolbar .toolgroup{padding-right:3px;gap:0}
+.detached-note .toolbar .style-group,.detached-note .toolbar .core-format,.detached-note .toolbar .lists-group{display:flex}
+.detached-note .toolbar .font-group #font-family{width:78px}
+.detached-note .toolbar .toolbar-end{gap:0}
+.detached-note .toolbar .style-group select{width:80px}
+.detached-note #app>footer{height:18px;min-height:18px;padding:0 6px;font-size:10px;gap:5px}
+.detached-note #note-stats{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detached-note .save-state{font-size:10px;white-space:nowrap;margin-left:auto;flex-shrink:0}
+.detached-note .editor-scroll{padding:10px 12px}
+@media(min-width:1100px){.detached-note .toolbar .insert-group{display:flex}}
+@media(max-width:760px){.detached-note .toolbar .style-group{display:none}.detached-note #flowchart-button{display:none}}
+@media(max-width:520px){.detached-note .toolbar #font-family,.detached-note .toolbar-end [data-action=undo],.detached-note .toolbar-end [data-action=redo],.detached-note .toolbar-end [data-action=find],.detached-note .core-format [data-action=strike]{display:none}.detached-note .toolbar .font-group{border-right:0}}
+@media(max-width:340px){.detached-note .toolbar .toolgroup{padding-right:1px}.detached-note #app>footer #note-stats{display:none}.detached-note .save-state{margin-left:0}.detached-note .editor-scroll{padding:8px 10px}}
+/* Motion is brief and never changes editor geometry or drag transforms. */
+button{transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease,opacity 140ms ease}
+button:active:not(:disabled){filter:brightness(.96)}
+#popup:not([hidden]){animation:mosaic-menu-in 120ms ease-out}
+dialog[open]{animation:mosaic-dialog-in 160ms ease-out}
+dialog::backdrop{animation:mosaic-fade-in 140ms ease-out}
+.note-card{transition:background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
+.note-heading,.toolbar,#app>footer{transition:background-color 160ms ease,color 160ms ease}
+#toast:not([hidden]){animation:mosaic-menu-in 140ms ease-out}
+.editor-scroll{scroll-behavior:smooth}
+@keyframes mosaic-menu-in{from{opacity:0;translate:0 -3px}to{opacity:1;translate:0 0}}
+@keyframes mosaic-dialog-in{from{opacity:0;scale:.985}to{opacity:1;scale:1}}
+@keyframes mosaic-fade-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.day-body:not([hidden]){animation:mosaic-fade-in 140ms ease-out}.task{transition:background-color 140ms ease,opacity 140ms ease}.task.done .task-text{transition:color 140ms ease}.note-card:not(.note-collapsed) .editor-scroll{animation:mosaic-fade-in 140ms ease-out}
+.detached-note .detached-caption{min-width:0;overflow:hidden}.detached-note .detached-label{display:block;width:100%;max-width:100%;flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.detached-note .compact-brand{min-width:0;overflow:hidden}
+/* Native system cursors remain crisp at Windows display scaling. */
+body:not(.detached-note):not(.note-fullscreen) :is(#workspace,#canvas-surface,#note-grid){cursor:grab}
+.note-card{cursor:auto}
+body:not(.detached-note):not(.note-fullscreen) #workspace.canvas-panning,body:not(.detached-note):not(.note-fullscreen) #workspace.canvas-panning *{cursor:grabbing!important;user-select:none!important}
+.compact-brand img.brandmark{display:block;object-fit:contain;transform:none;border-radius:0;flex-shrink:0}
+
+/* Inline labels live in the SVG, so they follow chart zoom and scrolling. */
+.flow-inline-wrap{height:100%;display:flex;align-items:center;justify-content:center}
+.flow-inline-text{box-sizing:border-box;width:100%;min-height:28px;margin:0;padding:4px 2px;border:1px dashed #71618f;border-radius:3px;outline:none;background:#fffdf4e8;color:#343039;font:14px/18px 'Segoe UI',Arial,sans-serif;text-align:center;resize:none;overflow:auto;user-select:text;cursor:text}
+.flow-port{opacity:0;pointer-events:all;cursor:crosshair;transition:opacity 120ms ease}
+.flow-node:hover .flow-port,.flow-node.flow-selected .flow-port,.flow-connect-target .flow-port{opacity:1}
+.flow-connect-target>rect,.flow-connect-target>ellipse,.flow-connect-target>polygon,.flow-connect-target>path{stroke:#9371d2;stroke-width:3}
+.flow-connector-preview{pointer-events:none}
+.flow-placing-text,.flow-placing-text .flow-node{cursor:text}
+.flowchart-node{position:relative;max-width:100%}
+.flowchart-node img{width:100%;height:auto}
+.flowchart-node figcaption{padding-right:28px}
+.flowchart-resize{position:absolute;right:2px;bottom:2px;width:22px;height:22px;padding:2px;border-radius:3px;background:#fffdf4d9;color:#71618f;cursor:nwse-resize;opacity:.45;touch-action:none}
+.flowchart-node:hover .flowchart-resize,.flowchart-node.ProseMirror-selectednode .flowchart-resize,.flowchart-resize:focus-visible,.flowchart-resizing .flowchart-resize{opacity:1}
+.flowchart-resizing{user-select:none}
+
+.flowchart-node{width:640px}
+/* Compact planner navigation and a close control on its own border. */
+#planner{position:relative;overflow:visible}
+.planner-close{position:absolute;left:-12px;top:48px;width:24px;height:28px;padding:3px;z-index:8;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 3px #0001}
+.planner-navigation{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:3px 10px;border-bottom:1px solid var(--line)}
+.planner-navigation button{font-size:11px;padding:5px 3px}
+.planner-navigation [data-action=planner-reset]{color:var(--accent)}
+.planner-reopen[hidden]{display:none!important}
+.toolbar button.primary[data-action=new] span{display:inline!important}
+.toolbar button.primary[data-action=new]{gap:4px;padding:3px 7px;font-size:11px}
+.pin-note{display:none}
+.detached-note .pin-note{display:inline-flex;position:absolute;left:3px;top:0;width:26px;height:25px}
+.detached-note .pin-note[aria-pressed=true]{background:var(--accent-tint);color:var(--accent)}
+.detached-note .return-to-canvas{left:31px}
+.detached-note .new-chart-button{display:none}
+
+#canvas-surface{overflow:hidden;position:relative}
+#note-grid{max-width:none}
+
+/* Media uses text-flow anchors with independent horizontal placement. */
+.tiptap:after{content:'';display:block;clear:both}
+.note-media{position:relative;max-width:100%;box-sizing:border-box;overflow:visible!important;display:block;margin:12px 0}
+.note-image{width:480px}
+.note-media>img{display:block;width:100%;height:auto;max-width:100%;border-radius:5px}
+.note-media[data-media-placement=left]{margin:8px 14px 8px 0}
+.note-media[data-media-placement=right]{margin:8px 0 8px 14px}
+.media-actions{position:absolute;top:3px;left:50%;transform:translateX(-50%);display:flex;gap:2px;z-index:4;opacity:0;background:var(--surface);border:1px solid var(--line);border-radius:5px}
+.media-actions button{padding:3px;min-height:22px;height:22px}
+.media-actions .media-move{cursor:move;touch-action:none}
+.note-media:hover .media-actions,.note-media.ProseMirror-selectednode .media-actions,.note-media:focus-within .media-actions{opacity:1}
+.media-resize{position:absolute;z-index:5;padding:0!important;min-height:0!important;min-width:0;width:8px;height:8px;border:1px solid var(--accent)!important;background:var(--surface)!important;border-radius:1px;opacity:0;touch-action:none}
+.note-media:hover>.media-resize,.note-media.ProseMirror-selectednode>.media-resize,.media-resize:focus-visible,.media-resizing>.media-resize{opacity:1}
+.media-resize-nw{left:0;top:0;cursor:nwse-resize}.media-resize-n{left:50%;top:0;cursor:ns-resize}.media-resize-ne{right:0;top:0;cursor:nesw-resize}.media-resize-e{right:0;top:50%;cursor:ew-resize}.media-resize-se{right:0;bottom:0;cursor:nwse-resize}.media-resize-s{left:50%;bottom:0;cursor:ns-resize}.media-resize-sw{left:0;bottom:0;cursor:nesw-resize}.media-resize-w{left:0;top:50%;cursor:ew-resize}
+.media-moving,.media-resizing{user-select:none}
+/* At compact widths the canvas is the title; the app keeps its recognizable icon. */
+@media(max-width:1100px){
+ body:not(.detached-note) .compact-brand{max-width:160px;gap:4px}
+ body:not(.detached-note) .compact-brand>.product-wordmark,body:not(.detached-note) .compact-brand>.brand-separator{display:none}
+ body:not(.detached-note) #canvas-selector{min-width:0;max-width:140px;flex:0 1 auto;font-size:11px}
+ body:not(.detached-note) #canvas-name{min-width:0;max-width:none;flex:1 1 auto}
+ body:not(.detached-note) #canvas-selector>svg{flex-shrink:0}
+}
+@media(max-width:900px){body:not(.detached-note) .compact-brand{max-width:138px;gap:3px}body:not(.detached-note) #canvas-selector{max-width:118px}body:not(.detached-note) .new-chart-button{display:none}}
+
+
+.media-drag-ghost{position:fixed;z-index:20000;pointer-events:none;opacity:.65;transform:translate(-50%,-50%);max-height:300px;object-fit:contain;border:1px solid var(--accent);border-radius:4px;left:-9999px;top:-9999px}
+
+.media-frame{position:relative;width:100%;line-height:0}
+.media-frame>img{display:block;width:100%;height:auto;max-width:100%;border-radius:5px}
+.flowchart-node{border:0!important;background:transparent!important;border-radius:0}
+.flowchart-node .media-frame{border:1px solid var(--line);border-radius:7px}
+.flowchart-node figcaption{font:10px/1.4 'Segoe UI',Arial,sans-serif;padding:4px 0 0;background:transparent;color:var(--muted);border:0}
+.note-media:hover .media-resize,.note-media.ProseMirror-selectednode .media-resize,.media-resizing .media-resize{opacity:1}
+
+.note-media[data-media-placement=left],.note-media[data-media-placement=right]{max-width:calc(100% - 16px)!important}
+
+/* Planner controls stay inside their own column, clear of canvas scrollbars. */
+#planner .planner-close{position:static;margin-left:auto;left:auto;top:auto;width:26px;height:26px;min-height:26px;padding:4px;border:0;box-shadow:none;background:transparent}
+.planner-heading{display:flex;align-items:center;justify-content:space-between;padding:7px 10px 4px 12px}
+.planner-jump{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;padding:4px 10px 7px 12px}
+.planner-jump label{white-space:nowrap;font-size:10px}
+.planner-jump input{width:100%;max-width:none;min-width:0;text-align:center}
+.planner-jump button{font-size:10px;color:var(--accent);padding:3px 4px}
+main.no-planner{grid-template-columns:minmax(0,1fr) 32px}
+#planner-rail{background:var(--surface);border-left:1px solid var(--line);display:flex;align-items:flex-start;justify-content:center;padding-top:7px}
+#planner-rail[hidden]{display:none!important}
+#planner-rail button{width:28px;height:28px;padding:5px;border-radius:6px;color:var(--accent)}
+.note-fullscreen main,.detached-note main{grid-template-columns:minmax(0,1fr)!important}
+.note-fullscreen #planner-rail,.detached-note #planner-rail{display:none!important}
+.mosaic-tooltip{position:fixed;z-index:50000;max-width:260px;padding:8px 11px;border-radius:9px;border:1px solid color-mix(in srgb,var(--tip-accent) 30%,var(--line));background:color-mix(in srgb,var(--tip-accent) 13%,var(--surface));color:var(--ink);box-shadow:0 5px 18px #21152c24;font:11px/1.45 'Segoe UI',Arial,sans-serif;pointer-events:none;white-space:pre-line;animation:mosaic-fade-in 110ms ease-out}
+.mosaic-tooltip:before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--tip-accent)}
+.mosaic-tooltip kbd{display:inline-block;margin-left:7px;background:color-mix(in srgb,var(--tip-accent) 13%,var(--surface));border-color:color-mix(in srgb,var(--tip-accent) 25%,var(--line));font-size:10px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.mosaic-tooltip{animation:none}}
+#workspace{background-image:none!important}
+#canvas-surface{background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--muted) 32%,transparent) .8px,transparent .9px);background-size:20px 20px}
+.note-fullscreen #canvas-surface,.detached-note #canvas-surface{background-image:none}
+.note-position-locked .note-heading,.note-position-locked .note-label{cursor:default}
+[data-action=lock-note][aria-pressed=true]{opacity:1;background:var(--accent-tint);color:var(--accent)}
+.detached-note [data-action=lock-note]{display:none}
+/* Selection, rather than hovering or insertion, reveals media tools. */
+.note-media .media-actions,.note-media .media-resize{opacity:0!important;visibility:hidden;pointer-events:none}
+.note-media.media-selected .media-actions,.note-media.media-selected .media-resize{opacity:1!important;visibility:visible;pointer-events:auto}
+.media-resize-nw,.media-resize-n,.media-resize-w{transform:translate(-50%,-50%)}
+.media-resize-ne,.media-resize-e{transform:translate(50%,-50%)}
+.media-resize-se{transform:translate(50%,50%)}
+.media-resize-s,.media-resize-sw{transform:translate(-50%,50%)}
+.print-preview-dialog{width:min(1000px,96vw);max-width:96vw;height:92vh;max-height:92vh;padding:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);overflow:hidden}
+.print-preview-dialog[open]{display:flex;flex-direction:column}
+.print-preview-dialog>header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.print-preview-dialog>header>div{display:flex;gap:6px}
+.print-preview-scroll{flex:1;min-height:0;overflow:auto;background:var(--chrome);padding:20px}
+.print-paper{box-sizing:border-box;width:100%;max-width:794px;min-height:1000px;margin:auto;padding:50px;background:white;color:#25252a;font:16px/1.5 'Segoe UI',Arial,sans-serif;box-shadow:0 2px 12px #0002;display:flow-root;overflow-wrap:anywhere}
+.print-paper img{max-width:100%;height:auto}.print-paper figure{max-width:100%;break-inside:avoid}.print-paper figcaption{display:none}.print-paper table{border-collapse:collapse;width:100%}.print-paper td,.print-paper th{border:1px solid #aaa;padding:6px}.print-paper h1{font-size:26px;margin-top:0}
+.print-preview-status{margin:0;padding:8px 14px;font-size:11px;color:var(--muted)}
+@media print{body:has(.print-preview-dialog[open]) #app{display:none!important}.print-preview-dialog[open]{position:static;width:100%;height:auto;max-height:none;border:0}.print-preview-dialog>header,.print-preview-status{display:none!important}.print-preview-scroll{overflow:visible;padding:0}.print-paper{box-shadow:none;padding:0;min-height:0}}
+.canvas-menu-row{display:flex;align-items:center;gap:3px;min-width:230px}
+.canvas-menu-row>.popup-item{flex:1;min-width:0}
+.canvas-menu-row>.popup-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.canvas-menu-row>[data-action=canvas-rename]{width:28px;height:28px;padding:5px;color:var(--muted);flex-shrink:0}
+main{position:relative}
+main.no-planner{grid-template-columns:minmax(0,1fr)}
+#planner-rail{position:absolute;top:8px;right:calc(var(--canvas-scrollbar,12px) + 8px);padding:0;background:var(--surface);border:1px solid var(--line);border-radius:7px;box-shadow:0 2px 6px #0001;z-index:7}
+#planner-rail button{width:auto;min-width:70px;gap:5px;padding:5px 8px;height:29px;font-size:11px}
+.note-media[data-media-placement=center]{float:none!important;margin-left:auto!important;margin-right:auto!important}
+.media-actions{max-width:160px;line-height:normal}
+.flow-shell{position:relative}
+.flow-zoom{position:absolute;bottom:12px;right:18px;display:flex;align-items:center;gap:3px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 8px #0001;z-index:5;font-size:11px}
+.flow-zoom button{width:27px;height:25px;padding:2px}.flow-zoom span{min-width:36px;text-align:center}
+.flow-tools [data-flow=undo]{margin-left:auto}
+.flow-node.flow-selected .flow-port{opacity:0;pointer-events:none}
+.flow-node:not(.flow-selected):hover .flow-port,.flow-connect-target .flow-port{opacity:1;pointer-events:all}
+.shape-resize-nw,.shape-resize-se{cursor:nwse-resize}.shape-resize-ne,.shape-resize-sw{cursor:nesw-resize}
+#flowchart-title{width:220px;max-width:30vw;min-width:100px;border:1px solid var(--line);border-bottom:2px solid var(--accent);background:var(--accent-tint);border-radius:5px;padding:5px 8px;font-size:14px;font-weight:600;color:var(--ink);user-select:text}
+.flow-shell>header strong>svg:last-child{color:var(--muted)}
+#canvas-surface{overflow:clip!important}
+#popup{max-width:290px}
+#popup .popup-item{font-size:12px;padding:6px 9px;min-height:29px;gap:7px}
+#popup .menu-sublist summary{font-size:12px;padding:6px 9px}
+#popup .danger,[data-action=delete-note]{color:#bd4456}
+
+/* Autosave text changes must not move repeatedly clicked canvas controls. */
+#app>footer #note-stats{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#canvas-zoom-controls{flex-shrink:0}
+#canvas-zoom-controls #arrange-canvas{gap:4px;margin-right:6px;padding:1px 5px;font-size:10px}
+body:not(.detached-note) #app>footer .save-state{flex:0 0 116px;width:116px;min-width:116px;justify-content:flex-end;white-space:nowrap}
+body:not(.detached-note) #app>footer #save-status{overflow:hidden;text-overflow:ellipsis}
+/* Vector hand cursors avoid Chromium's low-resolution Windows grab bitmap. */
+body:not(.detached-note):not(.note-fullscreen) :is(#workspace,#canvas-surface,#note-grid){cursor:url('./cursors/grab.svg') 15 15,grab}
+body:not(.detached-note):not(.note-fullscreen) #workspace.canvas-panning,body:not(.detached-note):not(.note-fullscreen) #workspace.canvas-panning *{cursor:url('./cursors/grabbing.svg') 15 15,grabbing!important}
+.flow-fill-swatches{display:inline-flex;gap:3px;align-items:center}
+.flow-fill-swatches button{width:17px;height:17px;min-height:17px;padding:0;border:1px solid var(--line);border-radius:4px}
+#flow-color-hex{width:77px;font-family:Consolas,monospace}
+#flow-font-size{width:52px}
+.flow-group-bounds{cursor:move}
+.flow-canvas.flow-selecting{cursor:crosshair}
+/* Chart editing owns the window content; the native caption buttons remain reserved. */
+.chart-editing>.toolbar,.chart-editing #app>.toolbar,.chart-editing #app>#findbar{display:none!important}
+.chart-editing .flowchart-dialog{inset:0;height:100vh;max-height:none}
+.chart-editing:not(.detached-note) .flow-shell>header{padding-right:146px;-webkit-app-region:drag;app-region:drag}
+.chart-editing .flow-shell>header :is(button,input){-webkit-app-region:no-drag;app-region:no-drag}
+.chart-editing .flow-shell>header [data-flow=cancel]{border:1px solid var(--line);font-size:12px}
+.note-media>.media-frame{touch-action:none;cursor:move}
+.note-media .media-edit{cursor:default}
+.tiptap>.note-media[data-media-placement=center]{float:none;clear:both;margin-left:auto;margin-right:auto}
+#revert-arrangement[hidden]{display:none}#canvas-zoom-controls #revert-arrangement{white-space:nowrap;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.flow-context-menu{position:fixed;z-index:20;min-width:190px;max-height:calc(100vh - 20px);overflow:auto;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #0002;font-size:12px}
+.flow-context-menu button,.flow-context-menu summary{display:flex;align-items:center;gap:8px;width:100%;padding:6px 9px;text-align:left;border-radius:5px;cursor:default}
+.flow-context-menu button{justify-content:flex-start;font-size:12px}
+.flow-context-menu details button{padding-left:18px}
+.flow-context-menu summary:hover{background:var(--hover)}
+.flow-context-menu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.flow-context-menu{max-height:min(420px,calc(100vh - 16px))}
+/* Media-only cards retain one usable insertion line without the ordinary writing padding. */
+.media-only-note .tiptap{padding-top:4px;padding-bottom:4px}
+.media-only-note .tiptap>.note-media{margin-top:0;margin-bottom:0}
+.media-only-note .tiptap>p:last-child{margin:0;line-height:1;min-height:1em}
+/* The toggle preserves original link marks/destinations while making this note plain to use. */
+.hyperlinks-disabled .tiptap a{color:inherit;text-decoration:none;cursor:text}
+.detached-note .tiptap{zoom:var(--detached-visual-scale,1)}
+.hyperlinks-off-indicator{display:inline-flex;align-items:center;color:var(--note-heading-ink);opacity:1;flex-shrink:0}

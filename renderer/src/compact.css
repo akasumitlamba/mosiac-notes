@@ -1,0 +1,108 @@
+/* The writing surface comes first: one compact bar above sticky note cards. */
+.toolbar{height:42px;min-height:42px;padding:4px 10px;gap:7px;flex-shrink:0}
+.compact-brand{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;letter-spacing:-.4px;padding-right:8px}
+.compact-brand .brandmark{width:20px;height:20px;gap:2px}
+.compact-brand .brandmark i{border-radius:2px}
+.toolbar button{padding:5px 6px;border-radius:5px}
+.toolbar button svg{width:16px;height:16px}
+.toolgroup{gap:1px;padding-right:7px}
+.toolgroup select{width:114px;font-size:12px;padding:4px}
+.toolbar-end{gap:4px;margin-left:auto}
+.toolbar button.primary{padding:5px 9px;font-size:12px}
+main{padding-top:0}
+#workspace{display:block!important;padding:5px!important;overflow:auto;scrollbar-gutter:stable;min-height:0}
+#note-grid{min-height:100%;width:100%}
+.grid-stack-item-content.note-card{display:flex;flex-direction:column;min-width:0;min-height:0;border-radius:7px;border:1px solid color-mix(in srgb,var(--note-color) 70%,var(--line));box-shadow:0 2px 4px #2222220a;overflow:hidden}
+.note-card.active{outline:1px solid color-mix(in srgb,var(--note-color) 40%,#8c8180);outline-offset:0}
+.note-heading{min-height:31px;height:31px;flex-shrink:0;padding:3px 8px;cursor:grab;user-select:none}
+.note-heading:active{cursor:grabbing}
+.note-title{font-size:12px;padding:3px 0;cursor:text}
+.card-grip{padding-right:4px;opacity:.4}
+.note-heading button{padding:3px}
+.tiptap{padding:16px 18px;line-height:1.65}
+.tiptap h1{font-size:1.6em}
+.note-bottom{display:none}
+.grid-stack>.grid-stack-item>.ui-resizable-handle{background:none!important}
+.grid-stack-item>.ui-resizable-e,.grid-stack-item>.ui-resizable-w{width:9px!important}
+.grid-stack-item>.ui-resizable-n,.grid-stack-item>.ui-resizable-s{height:9px!important}
+.grid-stack-item>.ui-resizable-se:after{content:'';position:absolute;right:6px;bottom:6px;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);opacity:.6}
+.grid-stack-placeholder>.placeholder-content{background:var(--accent-tint)!important;border:1px dashed var(--accent)!important;border-radius:7px}
+.grid-stack-item.ui-draggable-dragging .note-card{box-shadow:0 8px 25px #0003}
+.planner-heading{padding:12px 16px 10px}
+.planner-heading .eyebrow,.planner-icon,.planner-foot{display:none}
+.planner-heading h2{font-size:16px;letter-spacing:-.3px;margin:0}
+.planner-summary{padding:0 13px 8px}
+.planner-jump{padding:6px 14px}
+.planner-scroll{padding:4px 8px 10px}
+.day{padding:9px 8px;margin:2px 0}
+#app>footer{height:23px;min-height:23px;padding:0 12px}
+.save-state{display:flex!important;font-size:10px;margin-left:auto;flex-shrink:0}
+.settings-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.settings-actions button{justify-content:flex-start;font-size:12px;padding:8px;border-color:var(--line)}
+.settings-actions button svg{width:16px;height:16px}
+@media(max-width:1100px){.compact-brand>span:last-child{display:none}.compact-brand{padding-right:2px}.toolbar{gap:5px}}
+@media(max-width:850px){.toolbar{padding:4px 6px;gap:3px}.toolgroup{padding-right:4px}.toolbar button{padding:5px}.toolbar-end button.primary span{display:none}.compact-brand{display:none}.toolgroup select{width:105px}}
+@media print{.grid-stack-item{display:none!important}.grid-stack-item:has(.print-active){display:block!important;position:static!important;width:100%!important;height:auto!important}.grid-stack-item-content.print-active{position:static!important;inset:auto!important;height:auto!important}.ui-resizable-handle{display:none!important}#note-grid{height:auto!important;min-height:0!important}.note-heading{height:auto!important;min-height:0!important}}
+/* The editing bar doubles as the native title bar. Caption buttons stay native
+   so Windows maximize, snap layouts, minimize and close keep working. */
+.toolbar{height:32px;min-height:32px;padding:2px 142px 2px 6px;gap:4px;-webkit-app-region:drag;app-region:drag;user-select:none}
+.toolbar .toolgroup,.toolbar .toolbar-end,.toolbar button,.toolbar select{-webkit-app-region:no-drag;app-region:no-drag}
+.toolbar .toolgroup{padding-right:5px}
+.toolbar button{padding:3px 5px;min-height:26px}
+.toolbar button svg{width:15px;height:15px}
+.toolbar .toolgroup select{width:105px;padding:3px 4px;font-size:11px;height:26px}
+.toolbar .toolbar-end{gap:2px}
+.toolbar button.primary{padding:3px 6px}
+.toolbar button.primary span,.compact-brand>span:last-child{display:none}
+.compact-brand{display:flex!important;padding-right:3px;flex-shrink:0}
+.compact-brand .brandmark{width:18px;height:18px}
+@media(max-width:850px){.toolbar{padding:2px 140px 2px 4px;gap:2px}.toolbar .toolgroup{padding-right:3px}.toolbar button{padding:3px 4px}.toolbar .toolgroup select{width:97px}}
+.note-label{flex:1;min-width:0;font-size:12px;font-weight:650;padding:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:grab;user-select:none}
+.note-label:active{cursor:grabbing}
+.note-title:not([hidden]){background:color-mix(in srgb,var(--note-color) 60%,white);border:1px solid #0002;padding:2px 4px;user-select:text}
+.grid-stack-item>.ui-resizable-se:after{display:none}
+.note-fullscreen main{grid-template-columns:minmax(0,1fr)}
+.note-fullscreen #planner,.note-fullscreen #resize-planner,.note-fullscreen [data-action="planner"],.note-fullscreen [data-action="new"]{display:none}
+.note-fullscreen #workspace{overflow:hidden}
+.note-fullscreen #note-grid{height:100%!important;min-height:0;position:relative}
+.note-fullscreen .grid-stack-item:not(.fullscreen-note){display:none!important}
+.note-fullscreen .grid-stack-item.fullscreen-note{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;transform:none!important}
+.note-fullscreen .note-heading,.note-fullscreen .note-label{cursor:default}
+#exit-note-fullscreen{color:var(--accent);background:var(--accent-tint);font-size:11px}
+@media(max-width:1000px){#exit-note-fullscreen span{display:none}}
+.toolbar{position:relative}
+.compact-brand{position:absolute;left:50%;transform:translateX(-50%);gap:5px;padding:0;font-size:11px;white-space:nowrap}
+.compact-brand>span:last-child{display:inline!important}
+.compact-brand .brandmark{width:16px;height:16px}
+.note-collapsed .editor-scroll{display:none}
+.note-collapsed .note-card{border-bottom-color:color-mix(in srgb,var(--note-color) 70%,var(--line))}
+.note-collapsed .note-heading{height:100%;min-height:0}
+.note-path{font:10px/1.5 Consolas,monospace;max-width:240px;overflow-wrap:anywhere;padding:6px;color:var(--muted);border-top:1px solid var(--line)}
+.planner-heading{min-height:34px;padding:5px 12px}
+.planner-heading h2{font-size:13px;font-weight:650}
+.planner-heading>button{font-size:10px;padding:3px 4px;color:var(--accent)}
+.planner-summary{display:none}
+.planner-jump{padding:3px 12px;min-height:29px}
+.planner-jump input{font-size:10px;padding:2px 4px;height:23px}
+.planner-scroll{padding:2px 6px 8px}
+.day{padding:3px 5px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.day.is-today{border-radius:6px;border:0;margin:3px 0}
+.day-heading{display:flex;width:100%;padding:6px 2px;margin:0;gap:6px;justify-content:space-between;border-radius:4px;text-align:left}
+.day-name{font-size:11px;font-weight:600;display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.day-name>span{font-size:10px;color:var(--muted);font-weight:400}
+.day-count{font-size:10px;padding:1px 5px;flex-shrink:0}
+.day-heading>svg{color:var(--muted)}
+.day-body{padding:1px 0 4px}
+.task{margin:0;padding:3px 0;gap:6px}
+.task-text{font-size:12px;line-height:1.45}
+.task-entry{margin-top:3px}
+.task-entry input{padding:4px 1px}
+.more-days{padding:5px;font-size:10px}
+#replace-controls{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.replace-scope{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);white-space:nowrap}
+#findbar .replace-scope input{width:13px;height:13px;accent-color:var(--accent);padding:0}
+#replace-context{font-size:10px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note-label.label-match{background:#ffc95a;color:#242424;border-radius:3px}
+.table-size{display:flex;gap:10px;padding:3px 5px 8px}
+.table-size label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.table-size input{width:78px;padding:5px;font-size:12px}
