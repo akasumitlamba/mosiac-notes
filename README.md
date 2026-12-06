@@ -1,14 +1,14 @@
 # Mosaic Notes
 
-A local-first Windows desktop notebook and daily planner. Open multiple canvases, arrange rich-text notes, keep a day planner with tasks, draw flowcharts, and detach notes into independent windows.
+Local-first Windows desktop notebook and daily planner. Supports multiple canvases, rich-text notes, a task planner, flowcharts, and notes detached into separate windows.
 
-Mosaic Notes is a .NET 10 Windows Forms app. Microsoft Edge WebView2 hosts the editor UI. Vite bundles that UI at build time, so the packaged desktop app does not need Node.js or a web server at runtime.
+Stack: .NET 10 Windows Forms host, Microsoft Edge WebView2 for the editor UI, and a Vite-bundled front end. The renderer is compiled at build time; Node.js is not required at runtime.
 
 ## Requirements
 
-- Windows 10 version 2004 (build 19041) or newer
+- Windows 10 version 2004 (build 19041) or later
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- [Node.js](https://nodejs.org/) 20.19+ or 22.12+ (build only; used to compile the renderer)
+- [Node.js](https://nodejs.org/) 20.19+ or 22.12+ (build-time only, for the renderer)
 - [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
 ## Build and run
@@ -19,48 +19,48 @@ From the repository root:
 dotnet run --project MosaicNotes.csproj
 ```
 
-That command restores NuGet packages (including WebView2), runs `npm ci` when needed and `npm run build` in `renderer/`, copies the built UI into the output folder, then starts the app.
+This restores NuGet packages (including WebView2), runs `npm ci` when needed and `npm run build` under `renderer/`, copies the built UI into the output directory, then starts the application.
 
-To build without launching:
+Build without launching:
 
 ```powershell
 dotnet build MosaicNotes.csproj
 ```
 
-To publish a self-contained folder:
+Publish a Release output folder:
 
 ```powershell
 dotnet publish MosaicNotes.csproj -c Release -o .\publish
 ```
 
-Closing the main window hides Mosaic Notes to the notification area. Open it again from the tray icon, or choose **Quit** from the tray menu to exit fully.
+Closing the main window hides the application to the notification area. Restore it from the tray icon, or select **Quit** in the tray menu to exit.
 
 ## Local data
 
-Workspace state and managed notes live under:
+Workspace state and managed notes are stored under:
 
 ```text
 %LOCALAPPDATA%\Mosaic Notes .NET
 ```
 
-That folder holds `workspace.json` (plus a `.bak`), a `Notes` directory of `.mosaic` files, WebView2 profile data, and optional recovery snapshots. Override the location with the `MOSAIC_DOTNET_DATA` environment variable.
+Contents include `workspace.json` (and `workspace.json.bak`), a `Notes` directory of `.mosaic` files, WebView2 profile data, and optional recovery snapshots. Set `MOSAIC_DOTNET_DATA` to override this path.
 
-Use the File menu to open `.mosaic` notes, import `.txt` / `.md` / `.html`, export the active note, or back up and restore canvas JSON. Imported files become managed notes under the Notes folder. Original files opened from other folders are not overwritten when you delete a note from the app.
+From the File menu you can open `.mosaic` notes; import `.txt`, `.md`, or `.html`; export the active note; and back up or restore canvas JSON. Imports are stored as managed notes in the Notes directory. Deleting a note in the app does not modify original files that were opened from other folders.
 
 ## Repository layout
 
 | Path | Role |
 |------|------|
-| `MosaicNotes.csproj` | .NET project; builds the renderer before compile and copies it to `ui/` |
-| `Program.cs` | App entry, single-instance mutex, tray session |
+| `MosaicNotes.csproj` | .NET project; builds the renderer and copies it to `ui/` |
+| `Program.cs` | Entry point, single-instance mutex, tray session |
 | `EditorWindow.cs` | WinForms host and WebView2 window |
-| `Commands.cs` | Desktop bridge commands (load/save, import/export, detach, print, …) |
-| `Workspace.cs` | Local workspace, note files, backup/restore helpers |
-| `bridge.js` | Injected bridge between the WebView UI and C# |
-| `renderer/` | Vite + TipTap + Gridstack front end (`npm run build` → `renderer/dist`) |
-| `LICENSE` | MIT license for this project |
-| `THIRD_PARTY_NOTICES.md` | Licenses for bundled open-source dependencies |
+| `Commands.cs` | Desktop bridge commands (load/save, import/export, detach, print) |
+| `Workspace.cs` | Workspace persistence, note files, backup/restore |
+| `bridge.js` | Bridge between the WebView UI and the C# host |
+| `renderer/` | Front end (Vite, TipTap, Gridstack); `npm run build` writes `renderer/dist` |
+| `LICENSE` | Project license (MIT) |
+| `THIRD_PARTY_NOTICES.md` | Licenses for bundled dependencies |
 
 ## License
 
-Mosaic Notes is licensed under the [MIT License](LICENSE). Third-party library notices are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Licensed under the [MIT License](LICENSE). Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
