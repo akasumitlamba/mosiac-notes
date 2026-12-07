@@ -1,5 +1,7 @@
 # Mosaic Notes
 
+<img src="renderer/assets/icon.png" alt="Mosaic Notes icon" width="96" height="96">
+
 Local-first Windows desktop notebook and daily planner. Supports multiple canvases, rich-text notes, a task planner, flowcharts, and notes detached into separate windows.
 
 Stack: .NET 10 Windows Forms host, Microsoft Edge WebView2 for the editor UI, and a Vite-bundled front end. The renderer is compiled at build time; Node.js is not required at runtime.
@@ -58,6 +60,8 @@ From the File menu you can open `.mosaic` notes; import `.txt`, `.md`, or `.html
 | `Workspace.cs` | Workspace persistence, note files, backup/restore |
 | `bridge.js` | Bridge between the WebView UI and the C# host |
 | `renderer/` | Front end (Vite, TipTap, Gridstack); `npm run build` writes `renderer/dist` |
+| `renderer/assets/icon.png` | App icon (PNG); also used as the in-app brandmark |
+| `renderer/assets/icon.ico` | Windows application icon referenced by the project |
 | `LICENSE` | Project license (MIT) |
 | `THIRD_PARTY_NOTICES.md` | Licenses for bundled dependencies |
 
