@@ -4,16 +4,26 @@ import { Decoration, DecorationSet } from '@tiptap/pm/view';
 export const searchKey = new PluginKey('mosaicSearch');
 export function matches(doc, query) {
   const result = []; if (!query) return result;
+  const term = query.toLocaleLowerCase(); if (!term) return result;
   // Collect complete textblocks so a match can span bold/italic text nodes.
   doc.descendants((node, pos) => {
     if (!node.isTextblock) return;
+    // Lower-case one character at a time: some characters (e.g. 'İ') grow when
+    // lower-cased, so every code unit of the lowered text keeps its document range.
     let text = ''; const positions = [];
     node.descendants((child, relative) => {
-      if (child.isText) { for (let i = 0; i < child.text.length; i++) { text += child.text[i]; positions.push(pos + 1 + relative + i); } }
-      else if (child.isLeaf) { text += '\n'; positions.push(pos + 1 + relative); }
+      if (child.isText) {
+        let offset = 0;
+        for (const character of child.text) {
+          const lowered = character.toLocaleLowerCase(), from = pos + 1 + relative + offset, to = from + character.length;
+          for (let k = 0; k < lowered.length; k++) { text += lowered[k]; positions.push({ from, to }); }
+          offset += character.length;
+        }
+      }
+      else if (child.isLeaf) { text += '\n'; positions.push({ from: pos + 1 + relative, to: pos + 2 + relative }); }
     });
-    let start = 0, index; const lower = text.toLocaleLowerCase(), term = query.toLocaleLowerCase();
-    while ((index = lower.indexOf(term, start)) !== -1) { result.push({ from: positions[index], to: positions[index + query.length - 1] + 1 }); start = index + Math.max(1, query.length); }
+    let start = 0, index;
+    while ((index = text.indexOf(term, start)) !== -1) { result.push({ from: positions[index].from, to: positions[index + term.length - 1].to }); start = index + term.length; }
     return false;
   }); return result;
 }

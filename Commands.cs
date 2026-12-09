@@ -20,11 +20,27 @@ internal sealed partial class DesktopSession
                 break;
             case "ready":
                 if (owner == main)
+                {
+                    mainReady = true;
                     foreach (var file in startupFiles)
                     {
                         try { owner.Send("open-files", new[] { workspace.Import(file) }); }
                         catch (Exception error) { owner.Send("file-error", error.Message); }
                     }
+                    if (pendingQuickNote) NewQuickNote();
+                }
+                else if (owner.TopMost)
+                    owner.Send("action", "pinned-on");
+                break;
+            case "openQuickNote":
+                OpenQuickNote(String());
+                break;
+            case "appPreferences":
+                if (owner != main) break;
+                ApplyPreferences(Value()!.AsObject());
+                break;
+            case "openStartupSettings":
+                Launch("ms-settings:startupapps");
                 break;
             case "deleteNote": return Delete(owner, String());
             case "revealNote":

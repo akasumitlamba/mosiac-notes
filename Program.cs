@@ -49,7 +49,8 @@ internal sealed partial class DesktopSession : ApplicationContext
         menu.Items.Add("Quit", null, (_, _) => Quit());
         tray = new NotifyIcon { Icon = main.Icon, Text = "Mosaic Notes .NET", ContextMenuStrip = menu, Visible = true };
         tray.DoubleClick += (_, _) => ShowMain();
-        main.Show();
+        SetQuickAccess(workspace.Data?["settings"]?["quickAccess"]?.GetValue<bool>() != false);
+        if (!args.Contains("--background") || startupFiles.Length > 0) main.Show();
     }
 
     public string ProfilePath => Path.Combine(workspace.DirectoryPath, "WebView2");
@@ -73,6 +74,8 @@ internal sealed partial class DesktopSession : ApplicationContext
         }
         foreach (var window in windows) window.AllowClose = true;
         foreach (var child in detached.Values.ToArray()) child.Close();
+        quickTab?.Dispose();
+        quickMenu.Dispose();
         tray.Dispose();
         main.Close();
     }
@@ -80,6 +83,7 @@ internal sealed partial class DesktopSession : ApplicationContext
     private object Save(EditorWindow window, JsonArray args)
     {
         var result = workspace.Save(args[0]!.AsObject(), args[1]!.AsArray(), window.NoteId);
+        if (window == main) SetQuickAccess(workspace.Data?["settings"]?["quickAccess"]?.GetValue<bool>() != false);
         window.BeginInvoke(() => BroadcastNotes(window));
         return result;
     }
@@ -100,7 +104,7 @@ internal sealed partial class DesktopSession : ApplicationContext
             main.Send("note-update", updated);
     }
 
-    private void Detach(EditorWindow owner, string id, JsonObject? dimensions)
+    private void Detach(EditorWindow owner, string id, JsonObject? dimensions, bool pin = false)
     {
         if (owner.NoteId != null || workspace.Find(id) == null) throw new InvalidOperationException("This note is unavailable.");
         if (!detached.TryGetValue(id, out var child))
@@ -110,6 +114,12 @@ internal sealed partial class DesktopSession : ApplicationContext
             child.FormClosed += (_, _) => detached.Remove(id);
             child.Show();
         }
+        if (pin)
+        {
+            child.TopMost = true;
+            child.Send("action", "pinned-on");
+        }
+        if (child.WindowState == FormWindowState.Minimized) child.WindowState = FormWindowState.Normal;
         child.Activate();
     }
 

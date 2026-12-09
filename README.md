@@ -37,6 +37,8 @@ dotnet publish MosaicNotes.csproj -c Release -o .\publish
 
 Closing the main window hides the application to the notification area. Restore it from the tray icon, or select **Quit** in the tray menu to exit.
 
+Star a note in its header to add it to **Starred notes** on the Quick Access edge tab. Select a starred note to open it in an always-on-top window. Use **+ New** to create a starred note. Settings lets you hide Quick Access or start the app in the notification area when you sign in to Windows.
+
 ## Local data
 
 Workspace state and managed notes are stored under:
@@ -57,6 +59,7 @@ From the File menu you can open `.mosaic` notes; import `.txt`, `.md`, or `.html
 | `Program.cs` | Entry point, single-instance mutex, tray session |
 | `EditorWindow.cs` | WinForms host and WebView2 window |
 | `Commands.cs` | Desktop bridge commands (load/save, import/export, detach, print) |
+| `QuickAccess.cs` | Desktop edge tab, starred notes, and Windows sign-in setting |
 | `Workspace.cs` | Workspace persistence, note files, backup/restore |
 | `bridge.js` | Bridge between the WebView UI and the C# host |
 | `renderer/` | Front end (Vite, TipTap, Gridstack); `npm run build` writes `renderer/dist` |

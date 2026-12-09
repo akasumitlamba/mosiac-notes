@@ -32,7 +32,8 @@
     ...Object.fromEntries([
       'load', 'ready', 'deleteNote', 'revealNote', 'notesFolder', 'importNote', 'exportNote',
       'backup', 'restore', 'checkpoint', 'print', 'windowChrome', 'windowTheme', 'chartEditing',
-      'pinNote', 'detachNote', 'attachNote', 'windowControl', 'fullscreen', 'openLink', 'save', 'flushComplete'
+      'pinNote', 'detachNote', 'attachNote', 'windowControl', 'fullscreen', 'openLink', 'save', 'flushComplete',
+      'openQuickNote', 'appPreferences', 'openStartupSettings'
     ].map(command => [command, invoke(command)])),
     onFlush: subscribe('flush'),
     onOpenFiles: subscribe('open-files'),

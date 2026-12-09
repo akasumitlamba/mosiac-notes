@@ -63,8 +63,12 @@ internal sealed class Workspace
             if (detached != null && id != detached) continue;
             var previous = detached == null ? Find(id) : Notes(incoming).FirstOrDefault(item => Id(item) == id);
             if (previous != null && changed.Contains(id) == (detached != null))
+            {
                 foreach (var field in new[] { "title", "color", "doc", "updated", "hyperlinksEnabled" })
                     note[field] = previous[field]?.DeepClone();
+                if (previous["quickAccess"] is { } star) note["quickAccess"] = star.DeepClone();
+                else note.Remove("quickAccess");
+            }
         }
 
         return Persist(result);
@@ -206,6 +210,9 @@ internal sealed class Workspace
                 id.Length is < 1 or > 100 || id.Any(c => !char.IsAsciiLetterOrDigit(c) && c is not '-' and not '_') ||
                 !ids.Add(id) || note["doc"] is not JsonObject)
                 throw new InvalidDataException("Invalid or duplicate note.");
+            if (note.ContainsKey("quickAccess") &&
+                (note["quickAccess"] is not JsonValue star || !star.TryGetValue<double>(out var time) || !double.IsFinite(time)))
+                throw new InvalidDataException("Invalid Quick Access timestamp.");
         }
     }
 
