@@ -6,6 +6,10 @@ Local-first Windows desktop notebook and daily planner. Supports multiple canvas
 
 Stack: .NET 10 Windows Forms host, Microsoft Edge WebView2 for the editor UI, and a Vite-bundled front end. The renderer is compiled at build time; Node.js is not required at runtime.
 
+![Mosaic Notes canvas with four notes and the daily planner](docs/screenshots/canvas-planner.png)
+
+[Browse the feature screenshots](docs/SCREENSHOTS.md)
+
 ## Requirements
 
 - Windows 10 version 2004 (build 19041) or later
